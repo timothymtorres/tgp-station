@@ -40,6 +40,9 @@ GLOBAL_LIST_EMPTY(save_containers_children)
 	if(uses_integrity)
 		. += NAMEOF(src, resistance_flags)
 
+	. += NAMEOF(src, custom_materials)
+	. += NAMEOF(src, material_flags)
+
 	GLOB.map_export_save_vars_cache[type] = .
 	return .
 
