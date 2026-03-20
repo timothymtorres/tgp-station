@@ -36,12 +36,10 @@ GLOBAL_LIST_EMPTY(save_containers_children)
 	. += NAMEOF(src, pixel_y)
 	. += NAMEOF(src, density)
 	. += NAMEOF(src, opacity)
+	. += NAMEOF(src, material_flags)
 
 	if(uses_integrity)
 		. += NAMEOF(src, resistance_flags)
-
-	. += NAMEOF(src, custom_materials)
-	. += NAMEOF(src, material_flags)
 
 	GLOB.map_export_save_vars_cache[type] = .
 	return .
@@ -72,6 +70,32 @@ GLOBAL_LIST_EMPTY(save_containers_children)
 	. = list()
 	if(uses_integrity && (atom_integrity != max_integrity))
 		.[NAMEOF(src, atom_integrity)] = atom_integrity
+
+	// custom materials use initialized datums that need to be serialized back into typepaths
+	var/has_identical_custom_materials = TRUE
+	var/list/datum/material/initial_materials
+	var/list/typepath_materials
+
+//	if(isnull(custom_materials) && initial(custom_materials) == null)
+//		has_identical_custom_materials = TRUE
+//	else
+	//	var/atom/source = type
+	//	initial_materials = source::custom_materials
+
+	for(var/datum/material/material in custom_materials)
+		var/amount = custom_materials[material]
+		LAZYSET(typepath_materials, material.type, amount)
+
+	//		if(LAZYACCESS(initial_materials, material.type) == amount)
+	//			continue
+	//		has_identical_custom_materials = FALSE
+
+	//if(length(initial_materials) != length(typepath_materials))
+	//	has_identical_custom_materials = FALSE
+
+	//if(!has_identical_custom_materials)
+	.[NAMEOF(src, custom_materials)] = typepath_materials
+
 	return .
 
 /**
