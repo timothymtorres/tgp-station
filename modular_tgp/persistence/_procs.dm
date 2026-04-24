@@ -30,6 +30,7 @@ GLOBAL_LIST_EMPTY(save_containers_children)
  */
 /atom/proc/get_save_vars(save_flags=ALL)
 	. = list()
+	. += NAMEOF(src, name)
 	. += NAMEOF(src, color)
 	. += NAMEOF(src, dir)
 	. += NAMEOF(src, pixel_x)
